@@ -1,3 +1,6 @@
 .venv
 .idea
 tests
+
+# 每个技能的本地配置（可能包含 API Key），不提交到 Git
+/skills/*/config/

@@ -130,8 +130,8 @@ python .claude/skills/doc-converter/scripts/main.py PDF_TO_WORD /path/to/test.pd
 ### 5.1. 输出结果
 
 执行python程序（`main.py`）后，程序将会向控制台标准输出信息：
-- 程序执行过程中可能会向**sys.stderr**输出警告信息
-- 程序执行成功、执行失败、执行中断时，会向控制台标准输出JSON信息，该JSON信息为统一格式：
+- 程序执行过程中会向**sys.stderr**输出过程信息和警告信息，AI Agent可以作为过程输出参考；
+- 程序执行成功、执行失败、执行中断时，会向**sys.stdout**标准输出JSON信息，该JSON信息为统一格式：
 
 **执行成功示例**：
 
