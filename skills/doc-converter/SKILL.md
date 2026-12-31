@@ -145,7 +145,7 @@ python .claude/skills/doc-converter/scripts/main.py PDF_TO_WORD /path/to/test.pd
   "data": {
     "ocrType": "PDF_TO_WORD",
     "convertFiles": [
-      "/User/name/.scnet-agent-files/xxx/convert.docx"
+      "/User/name/.scnet-agent-files/<taskId>/convert.docx"
     ]
   }
 }
