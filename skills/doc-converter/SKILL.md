@@ -1,27 +1,17 @@
 ---
 name: doc-converter
-description: "支持PDF、图片、Word、Excel、PPT等多种文档在不同格式之间的高保真互转，精准保留版面、表格、公式及样式，实现文档的批量、快速、无损转换，赋能电子档案管理、内容归档与办公协同等场景。"
-version: 2.0.0
-author: SCNet
+description: "支持 PDF、图片、Word、Excel、PPT 等多种文档在不同格式之间的高保真互转，精准保留版面、表格、公式及样式。用户明确要求转换本地文档格式时使用。"
 license: MIT
-tags:
-  - OCR
-  - 文档转换
-  - 文档转化
-required_env_vars:
-  - SCNET_API_KEY
-optional_env_vars:
-  - SCNET_API_BASE
-  - SCNET_POLL_INTERVAL
-  - SCNET_MAX_POLL_TIME
-primary_credential: SCNET_API_KEY
-dependencies:
-  - python3
-  - requests
-input:
-  - ocrType : 转换类型，可选值见下文
-  - filePath : 待转换文件的本地路径
-output: 转换后的本地文件地址
+metadata:
+  author: "SCNet"
+  version: "2.0.0"
+  tags: "OCR, 文档转换, 文档转化"
+  required_env_vars: "SCNET_API_KEY"
+  optional_env_vars: "SCNET_API_BASE, SCNET_POLL_INTERVAL, SCNET_MAX_POLL_TIME"
+  primary_credential: "SCNET_API_KEY"
+  dependencies: "python3, requests"
+  input: "ocrType, filePath"
+  output: "转换后的本地文件地址"
 ---
 
 # doc-converter 文档格式转化
@@ -49,8 +39,14 @@ output: 转换后的本地文件地址
 
 ### 2.2. 配置 Token
 
-**手动配置（推荐）**
-1. 在技能目录下创建 `config/.env` 文件，内容如下：
+无论由用户还是 Agent 写入配置，都必须先到 [SCNet 官网](https://www.scnet.cn) 注册/登录，并在`控制台`-`API Key`页面创建 API Key。API Key 只显示一次，请妥善保存。
+
+#### Agent 具有完全文件访问权限时
+
+1. 先向用户说明：API Key 将保存在本地技能目录的 `config/.env` 中，并只用于调用 SCNet 文档格式转化服务。
+2. 在获得用户明确同意后，可以向用户索要 API Key；如果当前平台提供受保护的凭据输入方式，应优先使用。不要在后续回复中回显该密钥。
+3. 收到密钥后，Agent 应自主在技能根目录创建 `config/.env`，写入以下内容，并用用户提供的值替换 `your_scnet_api_key_here`：
+
 ```ini
 # =====  Sugon-Scnet OCR API 配置 =====
 # 申请地址：https://www.scnet.cn
@@ -59,10 +55,17 @@ SCNET_API_KEY=your_scnet_api_key_here
 # API 基础地址（一般无需修改）
 SCNET_API_BASE=https://api.scnet.cn/api/llm/v1
 ```
-2. 添加：`SCNET_API_KEY=你的密钥`
-3. 设置文件权限为 600（仅所有者可读写）
 
-**⚠️ 安全警告**：切勿将 API Key 直接粘贴到聊天对话中，否则可能被记录或泄露。
+4. 将 `config/.env` 的权限限制为当前用户可读写（Unix 系统使用 `chmod 600 config/.env`；Windows 使用当前用户独占的文件 ACL）。
+5. 配置完成后只报告“配置文件已写入”，不得在消息、日志、标准输出或错误输出中回显 API Key，也不得把该文件提交到 Git。
+
+#### Agent 没有完全文件访问权限时
+
+1. 引导用户到 [SCNet 官网](https://www.scnet.cn) 创建 API Key。
+2. 告知用户在技能根目录手动创建 `config/.env` 文件，并填入上面的配置模板，把 `your_scnet_api_key_here` 替换为真实密钥。
+3. 提醒用户将文件权限限制为仅自己可读写，然后再重新调用本技能。不要要求用户把 API Key 发送到聊天中。
+
+**安全边界**：API Key 只能保存在技能目录的 `config/.env` 或用户自行配置的环境变量中。不得把密钥写入 `SKILL.md`、脚本、Git、生成文件或任何过程输出。
 
 ### 2.3. 依赖安装
 
